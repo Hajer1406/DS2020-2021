@@ -3,11 +3,11 @@ package ex2;
 import java.util.Scanner;
 
 public class Film {
-    private String titre;
-    private String realisateur;
-    private String pays;
-    private int duree;
-    private int nbPlacesReservees;
+	protected String titre;
+	protected String realisateur;
+	protected String pays;
+	protected int duree;
+	protected int nbPlacesReservees;
 
     public Film(String titre,String r,String pays,int d) {
         this.titre=titre;
@@ -26,12 +26,13 @@ public class Film {
     }
 
     public float totalVenteBillets() {
-    	Scanner sc=new java.util.Scanner(System.in);
+    	Scanner sc=new Scanner(System.in);
         System.out.print("Nombre de billets étudiants pour le film "+titre+" (<= "+nbPlacesReservees+"): ");
         int nbEtudiants=sc.nextInt();
         if (nbEtudiants>nbPlacesReservees)
         	nbEtudiants=nbPlacesReservees;
         int nbPublic=nbPlacesReservees-nbEtudiants;
+        sc.close();
         return nbEtudiants*2f+nbPublic*3f;
     }
 }

@@ -7,7 +7,7 @@ public class Jcc {
     private int nbF=0;
 
     public Jcc(int taille,int annee) {
-        competition=new Film[taille];
+        competition=new Film[NBFMAX];
         this.annee=annee;
     }
     public void ajoutFilm(Film f) {
